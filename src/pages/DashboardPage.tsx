@@ -54,6 +54,9 @@ export function DashboardPage() {
   const [collapsed, setCollapsed] = useState(false) // colapsar en escritorio
   const [mobileOpen, setMobileOpen] = useState(false) // abrir en móvil
 
+  // El colapso es solo de escritorio: si el menú móvil está abierto, se ve expandido
+  const showCollapsed = collapsed && !mobileOpen
+
   async function handleLogout() {
     await signOut()
     navigate('/login')
@@ -85,7 +88,7 @@ export function DashboardPage() {
         {/* Marca + colapsar */}
         <div
           className={`flex items-center h-16 border-b border-white/10 ${
-            collapsed ? 'justify-center px-2' : 'gap-2 px-3'
+            showCollapsed ? 'justify-center px-2' : 'gap-2 px-3'
           }`}
         >
           <img
@@ -93,7 +96,7 @@ export function DashboardPage() {
             alt="Sistema Comercial"
             className="h-8 w-8 rounded-md object-contain shrink-0"
           />
-          {!collapsed && (
+          {!showCollapsed && (
             <span className="font-semibold text-white text-sm flex-1 truncate">
               Sistema Comercial
             </span>
@@ -139,7 +142,7 @@ export function DashboardPage() {
                 onClick={() => selectModule(item.key)}
                 title={collapsed ? item.label : undefined}
                 className={`relative w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition ${
-                  collapsed ? 'lg:justify-center' : ''
+                  showCollapsed ? 'lg:justify-center' : ''
                 } ${
                   isActive
                     ? 'bg-white/10 text-white font-medium'
@@ -153,7 +156,7 @@ export function DashboardPage() {
                   size={18}
                   className={`shrink-0 ${isActive ? 'text-blue-muted' : ''}`}
                 />
-                {!collapsed && <span className="truncate">{item.label}</span>}
+                {!showCollapsed && <span className="truncate">{item.label}</span>}
               </button>
             )
           })}
@@ -161,11 +164,11 @@ export function DashboardPage() {
 
         {/* Usuario */}
         <div className="border-t border-white/10 p-3">
-          <div className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'}`}>
+          <div className={`flex items-center ${showCollapsed ? 'justify-center' : 'gap-3'}`}>
             <div className="h-9 w-9 rounded-full bg-blue flex items-center justify-center text-white text-sm font-medium uppercase shrink-0">
               {initial}
             </div>
-            {!collapsed && (
+            {!showCollapsed && (
               <>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-white truncate">
