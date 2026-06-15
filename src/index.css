@@ -1,1 +1,39 @@
 @import "tailwindcss";
+
+/* Paleta tipo Salesforce + tipografía Inter */
+@theme {
+  --color-navy: #021b3a;       /* azul oscuro (sidebar, paneles) */
+  --color-navy-2: #03234d;     /* oscuro alterno */
+  --color-blue: #015fab;       /* primario (botones, activo) */
+  --color-blue-deep: #01437a;  /* primario hover / profundo */
+  --color-blue-muted: #1b96ff; /* secundario / acento */
+  --color-blue-light: #d8edff; /* claro / fondos suaves */
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Estilo base: compacto y con grises (look tipo xentrics) */
+@layer base {
+  body {
+    @apply text-slate-600 antialiased;
+    letter-spacing: -0.011em;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-slate-900;
+    letter-spacing: -0.02em;
+  }
+
+  /* Oculta las flechitas de los inputs number con clase .no-spinner */
+  input.no-spinner::-webkit-outer-spin-button,
+  input.no-spinner::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input.no-spinner {
+    -moz-appearance: textfield;
+  }
+}
