@@ -299,7 +299,7 @@ export function ProductosPage() {
             </label>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Field label="Código">
               <div className="flex gap-2">
                 <input
@@ -340,7 +340,7 @@ export function ProductosPage() {
             />
           </Field>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="P. Compra">
               <input
                 type="number"

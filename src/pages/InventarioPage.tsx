@@ -212,7 +212,7 @@ export function InventarioPage() {
         wide
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-sm font-medium text-slate-700">Número</label>
               <input value={receptionNumber} readOnly className={`${inputCls} w-full bg-slate-50`} />
@@ -238,7 +238,7 @@ export function InventarioPage() {
 
           {/* Detalle: pedido vs recibido */}
           {lines.length > 0 && (
-            <div className="rounded-lg border border-slate-200 overflow-hidden">
+            <div className="rounded-lg border border-slate-200 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 text-slate-500 text-xs">
                   <tr>

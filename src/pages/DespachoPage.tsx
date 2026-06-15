@@ -173,7 +173,7 @@ export function DespachoPage() {
 
       <Modal open={open} title="Nuevo despacho" onClose={() => setOpen(false)}>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-sm font-medium text-slate-700">Número</label>
               <input

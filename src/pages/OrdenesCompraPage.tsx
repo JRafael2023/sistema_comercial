@@ -229,7 +229,7 @@ export function OrdenesCompraPage() {
             </div>
 
             {/* Tabla de productos */}
-            <div className="rounded-lg border border-slate-200 overflow-hidden">
+            <div className="rounded-lg border border-slate-200 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 text-slate-500 text-xs">
                   <tr>
@@ -291,7 +291,7 @@ export function OrdenesCompraPage() {
         wide
       >
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="text-sm font-medium text-slate-700">Número</label>
               <div className="flex gap-2">
@@ -344,7 +344,7 @@ export function OrdenesCompraPage() {
               </button>
             </div>
 
-            <div className="rounded-lg border border-slate-200 overflow-hidden">
+            <div className="rounded-lg border border-slate-200 overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 text-slate-500 text-xs">
                   <tr>
