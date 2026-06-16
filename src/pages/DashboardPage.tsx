@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard,
   Users,
@@ -18,39 +18,36 @@ import type { LucideIcon } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { signOut } from '@/controllers/authController'
 import { roleLabel } from '@/utils/roles'
-import { InicioPage } from '@/pages/InicioPage'
-import { UsuariosPage } from '@/pages/UsuariosPage'
-import { ProductosPage } from '@/pages/ProductosPage'
-import { ComprasPage } from '@/pages/ComprasPage'
-import { InventarioPage } from '@/pages/InventarioPage'
-import { FacturacionPage } from '@/pages/FacturacionPage'
-import { DespachoPage } from '@/pages/DespachoPage'
-
 type MenuItem = {
-  key: string
+  path: string
   label: string
   icon: LucideIcon
 }
 
 const MENU: MenuItem[] = [
-  { key: 'inicio', label: 'Inicio', icon: LayoutDashboard },
-  { key: 'usuarios', label: 'Usuarios', icon: Users },
-  { key: 'productos', label: 'Productos', icon: Package },
-  { key: 'compras', label: 'Compras', icon: ShoppingCart },
-  { key: 'inventario', label: 'Inventario', icon: Boxes },
-  { key: 'facturacion', label: 'Facturación', icon: Receipt },
-  { key: 'despacho', label: 'Despacho', icon: Truck },
+  { path: '/', label: 'Inicio', icon: LayoutDashboard },
+  { path: '/usuarios', label: 'Usuarios', icon: Users },
+  { path: '/productos', label: 'Productos', icon: Package },
+  { path: '/compras', label: 'Compras', icon: ShoppingCart },
+  { path: '/inventario', label: 'Inventario', icon: Boxes },
+  { path: '/facturacion', label: 'Facturación', icon: Receipt },
+  { path: '/despacho', label: 'Despacho', icon: Truck },
 ]
+
+// El módulo activo se deriva de la URL, no de un estado.
+function isActivePath(current: string, path: string) {
+  return path === '/' ? current === '/' : current.startsWith(path)
+}
 
 export function DashboardPage() {
   const { user, profile } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const fullName = profile
     ? `${profile.first_name} ${profile.last_name}`.trim()
     : ''
   const initial =
     profile?.first_name?.charAt(0) || user?.email?.charAt(0) || 'U'
-  const [active, setActive] = useState('inicio')
   const [collapsed, setCollapsed] = useState(false) // colapsar en escritorio
   const [mobileOpen, setMobileOpen] = useState(false) // abrir en móvil
 
@@ -62,12 +59,13 @@ export function DashboardPage() {
     navigate('/login')
   }
 
-  function selectModule(key: string) {
-    setActive(key)
+  function selectModule(path: string) {
+    navigate(path)
     setMobileOpen(false)
   }
 
-  const activeLabel = MENU.find((m) => m.key === active)?.label ?? 'Inicio'
+  const activeLabel =
+    MENU.find((m) => isActivePath(location.pathname, m.path))?.label ?? 'Inicio'
 
   return (
     <div className="min-h-screen flex bg-slate-50">
@@ -135,11 +133,11 @@ export function DashboardPage() {
         <nav className="flex-1 px-2 py-4 space-y-1">
           {MENU.map((item) => {
             const Icon = item.icon
-            const isActive = active === item.key
+            const isActive = isActivePath(location.pathname, item.path)
             return (
               <button
-                key={item.key}
-                onClick={() => selectModule(item.key)}
+                key={item.path}
+                onClick={() => selectModule(item.path)}
                 title={collapsed ? item.label : undefined}
                 className={`relative w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition ${
                   showCollapsed ? 'lg:justify-center' : ''
@@ -218,28 +216,8 @@ export function DashboardPage() {
         </header>
 
         <main className="flex-1 p-4 lg:p-6">
-          {active === 'inicio' ? (
-            <InicioPage />
-          ) : active === 'usuarios' ? (
-            <UsuariosPage />
-          ) : active === 'productos' ? (
-            <ProductosPage />
-          ) : active === 'compras' ? (
-            <ComprasPage />
-          ) : active === 'inventario' ? (
-            <InventarioPage />
-          ) : active === 'facturacion' ? (
-            <FacturacionPage />
-          ) : active === 'despacho' ? (
-            <DespachoPage />
-          ) : (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 lg:p-12 text-center">
-              <h2 className="text-xl font-semibold text-slate-800">
-                Módulo: {activeLabel}
-              </h2>
-              <p className="text-slate-500 mt-2">Este módulo está en construcción.</p>
-            </div>
-          )}
+          {/* Cada módulo se pinta aquí según la ruta activa */}
+          <Outlet />
         </main>
       </div>
     </div>
